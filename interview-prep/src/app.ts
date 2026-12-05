@@ -17,6 +17,19 @@ function restore(raw:string|null):State {
 }
 let state:State;
 try {state=restore(localStorage.getItem(key));} catch {state=structuredClone(initial);}
+let curriculum: {updatedAt:string;checkpoint:{lesson:number;title:string;current:string|null};neetCode:{encountered:number;total:number;mastered?:number};readiness:{percent:number;provisional:boolean};masteredProblems?:string[]} | null=null;
+let syncStatus='Loading curriculum record…';
+async function syncCurriculum(){
+  try {
+    const response=await fetch(new URL('./curriculum-progress.json',import.meta.url),{cache:'no-store'});
+    if(!response.ok)throw Error('Unavailable');
+    const d=await response.json();
+    const validCount=(v:unknown,max:number)=>typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=max;
+    if(d.schemaVersion!==1||typeof d.updatedAt!=='string'||!Number.isInteger(d.checkpoint?.lesson)||typeof d.checkpoint.title!=='string'||!(d.checkpoint.current===null||typeof d.checkpoint.current==='string')||!validCount(d.neetCode?.total,10000)||d.neetCode.total===0||!validCount(d.neetCode.encountered,d.neetCode.total)||!validCount(d.neetCode.mastered??0,d.neetCode.encountered)||!validCount(d.readiness?.percent,100)||typeof d.readiness.provisional!=='boolean'||(d.masteredProblems!==undefined&&(!Array.isArray(d.masteredProblems)||!d.masteredProblems.every((x:unknown)=>typeof x==='string'))))throw Error('Invalid curriculum');
+    curriculum=d;syncStatus='Curriculum updated '+d.updatedAt;
+  }catch{syncStatus=curriculum?'Refresh failed · showing last loaded curriculum':'Curriculum unavailable · local tracker unaffected';}
+  if(view==='overview'&&!dialog.open)render();
+}
 const checkpointTitle='Contains Duplicate spaced review';
 const checkpointId='lesson2-contains-duplicate-review';
 const passed=['3A · Implement add()', '3B · Implement resize()', '3C · Integrate resize() into add()', '3D · Implement get(index)', '3E · Implement remove(index)'];
@@ -69,13 +82,13 @@ function taskRow(task:Task, showMove=true){
 function overview(){
   const week=state.week, tasks=forWeek(week), completed=count(all), solved=count(problemTasks), hours=state.hours[week]??0;
   const upcoming=all.filter(t=>!state.done[t.id]).sort((a,b)=>scheduled(a)-scheduled(b)).slice(0,5);
-  const reviewPending=Boolean(state.reviews[checkpointId]);
+  const c=curriculum; const mastered=c?.neetCode.mastered??0;
   return heading('Preparation dashboard','Your 8-month roadmap from easy-level practice to competitive engineering interviews.')+
-    `<section class="hero"><div><span class="eyebrow">Lesson 2 · Current checkpoint</span><h2>${checkpointTitle}</h2><p>Implement containsDuplicate(int[] nums) independently in Java in expected O(n) time. Explain the time and space costs in your own words.</p><p>${reviewPending?'Review scheduled':'Review cycle complete'} · Mastery unverified</p></div>${btn('checkpoint','Resume checkpoint','','primary')}</section>
+    `<section class="hero"><div><span class="eyebrow">${c?`Lesson ${c.checkpoint.lesson} · Current checkpoint`:"Curriculum checkpoint"}</span><h2>${esc(c?.checkpoint.title??"Curriculum not loaded")}</h2><p>${esc(c?.checkpoint.current??"")}</p><p>${esc(syncStatus)}</p></div>${btn('checkpoint','Resume checkpoint','','primary')}</section>
     <section class="metrics" aria-label="Progress summary">
     <div class="metric"><small>Overall progress</small><b>${Math.round(completed/all.length*100)}%</b><small>${completed} / ${all.length} tasks complete</small>${track(completed,all.length,'Overall progress')}</div>
-    <div class="metric"><small>NeetCode coverage</small><b>3 / 150</b><small>Encountered at this checkpoint · ${solved} marked solved</small>${track(3,150,'NeetCode encountered at checkpoint')}</div>
-    <div class="metric"><small>Interview readiness</small><b>5%</b><small>Provisional estimate</small>${track(5,100,'Provisional readiness')}</div>
+    <div class="metric"><small>NeetCode coverage</small><b>${c?`${c.neetCode.encountered} / ${c.neetCode.total}`:"—"}</b><small>Curriculum encountered · ${solved} locally marked solved</small>${c?track(c.neetCode.encountered,c.neetCode.total,"NeetCode encountered"):""}</div>
+    <div class="metric"><small>NeetCode mastery</small><b>${c?`${mastered} / ${c.neetCode.total}`:"—"}</b><small>${esc(c?.masteredProblems?.join(", ")??"")}</small>${c?track(mastered,c.neetCode.total,"Mastered problems"):""}</div><div class="metric"><small>Interview readiness</small><b>${c?c.readiness.percent+"%":"—"}</b><small>${c?.readiness.provisional?"Provisional estimate":"Curriculum estimate"}</small>${c?track(c.readiness.percent,100,"Readiness"):""}</div>
     <div class="metric"><small>Hours this week</small><b>${hours} / ${state.budget}</b><small>Study hours logged</small>${track(hours,state.budget,'Weekly hours')}</div>
     <div class="metric"><small>Mock interviews</small><b>${state.mocks.filter(m=>m.detail.startsWith('Completed')).length}</b><small>Completed sessions</small></div></section>
     <div class="columns"><section class="panel"><div class="head"><h2>Upcoming tasks</h2>${btn('nav','View roadmap','roadmap')}</div>${upcoming.map(t=>taskRow(t)).join('')||empty('All planned tasks are complete.')}</section>
@@ -159,7 +172,7 @@ document.addEventListener('change',async e=>{
   if(t.id==='status'){status=t.value;filterPractice();}
   if(t.id==='lane'){lane=t.value;render();el('lane').focus();}
   if(t.id==='import'&&t.files?.[0]){
-    try {const imported=restore(await t.files[0].text());state=imported;updateLesson2(state);selected=state.week;save('Backup imported.');dialog.close();render();}
+    try {const imported=restore(await t.files[0].text());state=imported;selected=state.week;save('Backup imported.');dialog.close();render();}
     catch{notice('Choose a valid Interview Prep backup.');t.value='';}
   }
 });
@@ -172,7 +185,7 @@ document.addEventListener('click',e=>{
     case 'current': state.week=selected;save(`Week ${selected} is now current.`);render();break;
     case 'hours': modal('Log study hours',input('Total hours for week '+state.week,'hours',state.hours[state.week]??0,'number','min="0" max="168" step="0.25"'),f=>{state.hours[state.week]=Number(f.get('hours'));save('Hours updated.');});break;
     case 'checkpoint':
-      modal('Lesson 2 · Contains Duplicate','<p>Implement <code>public boolean containsDuplicate(int[] nums)</code> independently in Java using standard collections. Aim for expected O(n) time. Test an empty array, distinct values, and a repeated value. Explain the approach and its space cost in your notes.</p>'+btn('navFromDialog','Open review queue','reviews')+btn('navFromDialog','Open notes','notes'));break;
+      modal(esc(curriculum?.checkpoint.title??'Curriculum unavailable'),'<p>'+esc(curriculum?.checkpoint.current??syncStatus)+'</p>'+btn('navFromDialog','Open review queue','reviews')+btn('navFromDialog','Open notes','notes'));break;
     case 'navFromDialog': dialog.close();navigate(id);break;
     case 'move': {const task=all.find(t=>t.id===id);if(task)moveTasks([task],Math.min(34,scheduled(task)+1));break;}
     case 'roll': moveTasks(forWeek(selected).filter(t=>!state.done[t.id]),Math.min(34,selected+1));break;
@@ -201,5 +214,6 @@ document.addEventListener('click',e=>{
     case 'close': dialog.close();break;
   }
 });
-if(state.lesson2Updated!==true){updateLesson2(state);save();}
 render();
+void syncCurriculum();
+window.addEventListener('focus',()=>{void syncCurriculum();});
