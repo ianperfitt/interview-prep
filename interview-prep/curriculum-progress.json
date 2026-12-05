@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-24",
+  "updatedAt": "2026-12-04",
   "checkpoint": {
     "lesson": 2,
     "id": "lesson2-product-except-self",
@@ -17,11 +17,12 @@
     "notes": "Optimized Java implementation passed by inspection after conceptual hints and correction of missing return. O(n) time, O(1) auxiliary space. Independent spaced review pending.",
     "assessment": {
       "completed": [
-        "Time complexity"
+        "Time complexity",
+        "Auxiliary space complexity"
       ],
-      "current": "Auxiliary space complexity",
+      "current": "Zero handling",
       "total": 4,
-      "notes": "Independently explained sequential loops as additive rather than multiplicative."
+      "notes": "Time complexity passed independently; auxiliary space passed with guidance after correctly distinguishing updating fixed-size scalar memory from allocating additional memory."
     }
   },
   "dynamicArray": {
