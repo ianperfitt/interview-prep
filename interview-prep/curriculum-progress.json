@@ -5,9 +5,24 @@
     "lesson": 3,
     "id": "lesson3-hashing-fundamentals",
     "title": "Hashing Fundamentals in Java",
-    "status": "not_started",
-    "completed": [],
-    "current": "Hash functions and buckets"
+    "status": "in_progress",
+    "completed": [
+      "Hash functions and buckets"
+    ],
+    "current": "Hash collisions",
+    "assessments": {
+      "Hash functions and buckets": {
+        "completed": [
+          "Java implementation",
+          "Time complexity",
+          "Auxiliary space complexity",
+          "Generalized correctness proof"
+        ],
+        "total": 4,
+        "hintsProvided": true,
+        "date": "2026-12-05"
+      }
+    }
   },
   "dynamicArray": {
     "completed": [
@@ -109,6 +124,12 @@
       "concept": "Loop invariants, zero handling and multiplication order",
       "date": "2026-12-05",
       "evidence": "Passed correctness and edge-case assessments; independently explained exclusion of the current element."
+    },
+    {
+      "category": "Data structures",
+      "concept": "Hash functions and bucket indexing",
+      "date": "2026-12-05",
+      "evidence": "Implemented Java modulo-based bucket indexing with negative-key normalization. Ten cases checked by inspection; independently explained O(1) time and auxiliary space, and established valid index bounds after guided revisions. Checkpoint assessment 4/4."
     }
   ],
   "masteryEvidence": {
