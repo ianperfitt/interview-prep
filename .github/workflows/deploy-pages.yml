@@ -32,9 +32,9 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Build TypeScript dashboard
+      - name: Build and test mastery portfolio
         working-directory: interview-prep
-        run: npm run build
+        run: node build-portfolio.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -42,7 +42,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: interview-prep/dist
+          path: interview-prep/portfolio-dist
 
       - name: Deploy to GitHub Pages
         id: deployment
