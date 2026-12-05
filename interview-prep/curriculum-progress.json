@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "checkpoint": {
     "lesson": 2,
     "id": "lesson2-product-except-self",
@@ -26,6 +26,16 @@
       "current": null,
       "total": 4,
       "notes": "Time complexity, zero handling and multiplication order passed independently; auxiliary space passed with guidance. Correctly identified suffix loop invariant and incorrect output [24,24,24,24]."
+    },
+    "spacedReview": {
+      "completed": [
+        "Algorithm design",
+        "Java implementation",
+        "Edge-case handling"
+      ],
+      "current": "Final complexity and correctness assessment",
+      "total": 6,
+      "notes": "Independent Java implementation passed by inspection, not runtime execution. Time complexity, auxiliary and total space complexity, and correctness explanations pending."
     }
   },
   "dynamicArray": {
