@@ -72,5 +72,54 @@
   },
   "masteredProblems": [
     "Product of Array Except Self"
-  ]
+  ],
+  "demonstratedConcepts": [
+    {
+      "category": "Data structures",
+      "concept": "Static and dynamic arrays",
+      "date": null,
+      "evidence": "Completed array fundamentals and Java dynamic array exercises."
+    },
+    {
+      "category": "Java engineering",
+      "concept": "Capacity management, resizing, indexed access and removal",
+      "date": null,
+      "evidence": "Completed DynamicArray checkpoints 3A–3E: add, resize, integrate resize, get and remove."
+    },
+    {
+      "category": "Computational complexity",
+      "concept": "Amortized analysis",
+      "date": null,
+      "evidence": "Passed dynamic array amortized analysis checkpoint."
+    },
+    {
+      "category": "Computational complexity",
+      "concept": "Linear time and constant auxiliary space analysis",
+      "date": "2026-12-05",
+      "evidence": "Independently explained sequential loop costs and distinguished output storage from auxiliary storage."
+    },
+    {
+      "category": "Algorithm design",
+      "concept": "Prefix and suffix products, running accumulators and output reuse",
+      "date": "2026-12-05",
+      "evidence": "Independently reproduced optimal Java solution after spaced review."
+    },
+    {
+      "category": "Algorithmic correctness",
+      "concept": "Loop invariants, zero handling and multiplication order",
+      "date": "2026-12-05",
+      "evidence": "Passed correctness and edge-case assessments; independently explained exclusion of the current element."
+    }
+  ],
+  "masteryEvidence": {
+    "Product of Array Except Self": {
+      "date": "2026-12-05",
+      "language": "Java",
+      "difficulty": "Medium",
+      "category": "Arrays & Hashing",
+      "time": "O(n)",
+      "auxiliarySpace": "O(1)",
+      "evidence": "Independent spaced review: 6/6 criteria passed. Implementation assessed by inspection; complexity and correctness explained independently."
+    }
+  }
 }
