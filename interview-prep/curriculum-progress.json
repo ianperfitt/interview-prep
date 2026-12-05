@@ -18,11 +18,12 @@
     "assessment": {
       "completed": [
         "Time complexity",
-        "Auxiliary space complexity"
+        "Auxiliary space complexity",
+        "Zero handling"
       ],
-      "current": "Zero handling",
+      "current": "Multiplication order",
       "total": 4,
-      "notes": "Time complexity passed independently; auxiliary space passed with guidance after correctly distinguishing updating fixed-size scalar memory from allocating additional memory."
+      "notes": "Time complexity passed independently; auxiliary space passed with guidance; zero handling passed independently with correct single and multiple zero outputs and prefix/suffix propagation reasoning."
     }
   },
   "dynamicArray": {
