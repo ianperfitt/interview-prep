@@ -2,18 +2,47 @@
   "schemaVersion": 1,
   "updatedAt": "2026-12-05",
   "checkpoint": {
+    "lesson": 3,
+    "id": "lesson3-hashing-fundamentals",
+    "title": "Hashing Fundamentals in Java",
+    "status": "not_started",
+    "completed": [],
+    "current": "Hash functions and buckets"
+  },
+  "dynamicArray": {
+    "completed": [
+      "3A",
+      "3B",
+      "3C",
+      "3D",
+      "3E"
+    ]
+  },
+  "neetCode": {
+    "encountered": 3,
+    "total": 150,
+    "masteredNotInferred": true,
+    "mastered": 1
+  },
+  "readiness": {
+    "percent": 5,
+    "provisional": true
+  },
+  "notes": "Passed independently with HashSet<Integer>; subsequent spaced reviews still required. Browser localStorage remains authoritative for user-specific progress and is not overwritten by this repository record.",
+  "previousCheckpoint": {
     "lesson": 2,
     "id": "lesson2-product-except-self",
     "title": "Product of Array Except Self",
-    "status": "in_progress",
-    "mastered": false,
+    "status": "mastered",
+    "mastered": true,
     "completed": [
       "Algorithm design",
       "Java implementation",
       "Space optimization",
-      "Complexity and edge-case assessment"
+      "Complexity and edge-case assessment",
+      "Independent spaced review"
     ],
-    "current": "Independent spaced review",
+    "current": null,
     "hintsProvided": true,
     "notes": "Optimized Java implementation passed by inspection after conceptual hints and correction of missing return. O(n) time, O(1) auxiliary space. Independent spaced review pending.",
     "assessment": {
@@ -31,41 +60,17 @@
       "completed": [
         "Algorithm design",
         "Java implementation",
-        "Edge-case handling"
+        "Edge-case handling",
+        "Time complexity",
+        "Auxiliary and total space complexity",
+        "Correctness explanation"
       ],
-      "current": "Final complexity and correctness assessment",
       "total": 6,
-      "notes": "Independent Java implementation passed by inspection, not runtime execution. Time complexity, auxiliary and total space complexity, and correctness explanations pending."
+      "current": null,
+      "notes": "Independent implementation passed by inspection; all three final explanations passed independently. Mastered under curriculum criteria."
     }
   },
-  "dynamicArray": {
-    "completed": [
-      "3A",
-      "3B",
-      "3C",
-      "3D",
-      "3E"
-    ]
-  },
-  "neetCode": {
-    "encountered": 3,
-    "total": 150,
-    "masteredNotInferred": true
-  },
-  "readiness": {
-    "percent": 5,
-    "provisional": true
-  },
-  "notes": "Passed independently with HashSet<Integer>; subsequent spaced reviews still required. Browser localStorage remains authoritative for user-specific progress and is not overwritten by this repository record.",
-  "previousCheckpoint": {
-    "lesson": 2,
-    "id": "lesson2-contains-duplicate-review",
-    "title": "Contains Duplicate spaced review",
-    "status": "passed",
-    "mastered": false,
-    "language": "Java",
-    "timeComplexity": "O(n) expected",
-    "spaceComplexity": "O(n)",
-    "next": "Product of Array Except Self"
-  }
+  "masteredProblems": [
+    "Product of Array Except Self"
+  ]
 }
