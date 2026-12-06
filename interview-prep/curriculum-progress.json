@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "checkpoint": {
     "lesson": 3,
     "id": "lesson3-hashing-fundamentals",
     "title": "Hashing Fundamentals in Java",
     "status": "in_progress",
     "completed": [
-      "Hash functions and buckets"
+      "Hash functions and buckets",
+      "Hash collisions"
     ],
-    "current": "Hash collisions",
+    "current": "HashMap vs. HashSet",
     "assessments": {
       "Hash functions and buckets": {
         "completed": [
@@ -21,6 +22,32 @@
         "total": 4,
         "hintsProvided": true,
         "date": "2026-12-05"
+      },
+      "Hash collisions": {
+        "date": "2026-12-06",
+        "exercises": [
+          {
+            "id": "2A",
+            "score": "8/8",
+            "guided": true
+          },
+          {
+            "id": "2B",
+            "score": "15/15",
+            "guided": false
+          },
+          {
+            "id": "2C",
+            "score": "5/5",
+            "guided": false
+          },
+          {
+            "id": "2D",
+            "score": "20/20",
+            "guided": false
+          }
+        ],
+        "status": "passed"
       }
     }
   },
@@ -130,6 +157,12 @@
       "concept": "Hash functions and bucket indexing",
       "date": "2026-12-05",
       "evidence": "Implemented Java modulo-based bucket indexing with negative-key normalization. Ten cases checked by inspection; independently explained O(1) time and auxiliary space, and established valid index bounds after guided revisions. Checkpoint assessment 4/4."
+    },
+    {
+      "category": "Data structures",
+      "concept": "Hash collisions and separate chaining",
+      "date": "2026-12-06",
+      "evidence": "Independent six-bucket assessment 20/20 by inspection: positive and negative key placement, insertion order, successful and unsuccessful lookup, comparison counts, O(n) worst-case lookup and O(1) auxiliary space. Earlier eight-bucket exercise passed with guidance; minor hash-code terminology refinement provided."
     }
   ],
   "masteryEvidence": {
