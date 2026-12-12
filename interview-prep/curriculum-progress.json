@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-12",
   "checkpoint": {
     "lesson": 3,
     "id": "lesson3-hashing-fundamentals",
@@ -8,9 +8,10 @@
     "status": "in_progress",
     "completed": [
       "Hash functions and buckets",
-      "Hash collisions"
+      "Hash collisions",
+      "HashMap vs. HashSet"
     ],
-    "current": "HashMap vs. HashSet",
+    "current": "Average and worst-case complexity",
     "assessments": {
       "Hash functions and buckets": {
         "completed": [
@@ -48,6 +49,59 @@
           }
         ],
         "status": "passed"
+      },
+      "HashMap vs. HashSet": {
+        "date": "2026-12-12",
+        "status": "passed",
+        "exercises": [
+          {
+            "id": "3A",
+            "score": "10/10",
+            "guided": true,
+            "attempts": 2
+          },
+          {
+            "id": "3B",
+            "score": "15/15",
+            "guided": true,
+            "attempts": 3
+          },
+          {
+            "id": "3C",
+            "score": "7/7",
+            "guided": false,
+            "attempts": 1
+          },
+          {
+            "id": "3D",
+            "score": "20/20",
+            "firstAttemptScore": "18/20",
+            "guided": true,
+            "parts": [
+              {
+                "id": "A",
+                "score": "10/10",
+                "guided": false,
+                "attempts": 1
+              },
+              {
+                "id": "B",
+                "score": "6/6",
+                "guided": true,
+                "attempts": 2
+              },
+              {
+                "id": "C",
+                "score": "4/4",
+                "guided": true,
+                "attempts": 3,
+                "compiled": true,
+                "testsPassed": 5,
+                "testsTotal": 5
+              }
+            ]
+          }
+        ]
       }
     }
   },
@@ -163,6 +217,12 @@
       "concept": "Hash collisions and separate chaining",
       "date": "2026-12-06",
       "evidence": "Independent six-bucket assessment 20/20 by inspection: positive and negative key placement, insertion order, successful and unsuccessful lookup, comparison counts, O(n) worst-case lookup and O(1) auxiliary space. Earlier eight-bucket exercise passed with guidance; minor hash-code terminology refinement provided."
+    },
+    {
+      "category": "Data structures",
+      "concept": "HashMap vs. HashSet",
+      "date": "2026-12-12",
+      "evidence": "Checkpoint passed: independent operation tracing 10/10 and frequency/uniqueness implementation 7/7; final assessment 20/20 after guided reasoning and compilation revisions (first-attempt aggregate 18/20). Java array intersection compiled successfully and passed all five executed tests. Expected O(n + m) time and O(n) auxiliary space by inspection."
     }
   ],
   "masteryEvidence": {
